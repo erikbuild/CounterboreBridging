@@ -26,6 +26,8 @@ The addin will show up in `Design Workspace - Solid Tab - Modify Group` next to 
 
 To put the button in its own group instead, `ERIKBUILD` on the `Solid Tab`, set `use_custom_panel` to `true` in `erikbuild-CounterboreBridging/config.json` and restart the addin. An update replaces that file, so set it again afterwards.
 
+If you unpin the button in the toolbar, it stays unpinned when Fusion restarts. An update may pin it again.
+
 If you clone this repository instead, name the folder `erikbuild-CounterboreBridging`.
 
 ## Usage

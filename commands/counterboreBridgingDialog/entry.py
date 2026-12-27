@@ -156,6 +156,23 @@ def _remove_leftover_pin(panel_id, cmd_def):
         control.deleteMe()
 
 
+def _unpinned_marker(cmd_id):
+    """The file that exists while the user has this button unpinned."""
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', cmd_id + '.unpinned')
+
+
+def _remember_pin(control):
+    """Keeps for the next start whether the user has the button pinned, if the add-in's folder can be written."""
+    marker = _unpinned_marker(control.id)
+    try:
+        if control.isPromoted:
+            os.remove(marker)
+        else:
+            open(marker, 'w').close()
+    except OSError:
+        pass
+
+
 # Executed when add-in is run.
 def start():
     global _active_panel_id, _custom_panel_id
@@ -192,7 +209,7 @@ def start():
         existing = panel.controls.itemById(CMD_ID)
         if not existing:
             control = panel.controls.addCommand(cmd_def, beside_id, False)
-            control.isPromoted = IS_PROMOTED
+            control.isPromoted = IS_PROMOTED and not os.path.exists(_unpinned_marker(CMD_ID))
         if panel.id != PANEL_ID:
             _remove_leftover_pin(PANEL_ID, cmd_def)
 
@@ -206,6 +223,7 @@ def stop():
         if panel:
             ctrl = panel.controls.itemById(CMD_ID)
             if ctrl:
+                _remember_pin(ctrl)
                 ctrl.deleteMe()
             # Remove the custom panel if no controls remain
             if _custom_panel_id and _active_panel_id == _custom_panel_id and panel.controls.count == 0:
