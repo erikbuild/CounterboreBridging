@@ -2,19 +2,31 @@
 
 This is an addin for Autodesk Fusion360 that provides easy optimization of counterbores for FDM 3d printing.
 
+It was made by [Finn Weithoff](https://github.com/Finn2708/CounterboreBridging) and contributors. This is a fork of version 0.1, with a different icon and an option for [a toolbar panel of its own](#installation).
+
 <img src="media/addin_output.png" height=200/><img src="media/slicer_output.png" height=200>
 
 [中文文档](README_zh.md)
 
 ## Installation
 
-1. Clone this repository to `%appdata%\Autodesk\Autodesk Fusion 360\API\AddIns` (for me, the specific path is `C:\Users\Finn\AppData\Roaming\Autodesk\Autodesk Fusion 360\API\AddIns` and Mac: `~/Library/Application\ Support/Autodesk/Autodesk\ Fusion\ 360/API`).  
-Make sure, the folder is named `erikbuild-CounterboreBridging` (i.e. if you downloaded the repo as .zip).
+1. [Download CounterboreBridging-0.1-erikbuild.1.zip](https://github.com/erikbuild/CounterboreBridging/releases/download/0.1-erikbuild.1/CounterboreBridging-0.1-erikbuild.1.zip) and unzip it.
+2. Copy the `erikbuild-CounterboreBridging` folder from it into Fusion's add-ins folder. Copy the folder itself, not just the files in it.
 
-2. Restart Fusion. 
-3. The addin will show up in `Design Workspace - Solid Tab - Modify Group` next to the `Move/Copy` command.
+   | OS | Add-ins folder |
+   | --- | --- |
+   | macOS | `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns/` |
+   | Windows | `%AppData%\Autodesk\Autodesk Fusion 360\API\AddIns\` |
 
-You may need to activate it manually in `Design Workspace - Utilities Tab - Addins Group - Scripts and Addins`.
+   The add-in should work on Windows, but this version has only been tested on macOS.
+
+3. In Fusion, open `Design Workspace - Utilities Tab - Addins Group - Scripts and Addins`. Find `erikbuild-CounterboreBridging` in the list and turn on its `Run` switch. `Run on Startup` is already ticked, so the addin starts with Fusion from then on.
+
+The addin will show up in `Design Workspace - Solid Tab - Modify Group` next to the `Move/Copy` command.
+
+To put the button in its own group instead, `ERIKBUILD` on the `Solid Tab`, set `use_custom_panel` to `true` in `erikbuild-CounterboreBridging/config.json` and restart the addin. An update replaces that file, so set it again afterwards.
+
+If you clone this repository instead, name the folder `erikbuild-CounterboreBridging`.
 
 ## Usage
 Create a part with a cylindrical counterbore (e.g. using the `Hole` command or generic extrusions). Then:
