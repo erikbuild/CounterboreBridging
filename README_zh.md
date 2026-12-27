@@ -8,7 +8,7 @@
 
 ## 安装方法
 
-1. [下载 CounterboreBridging-0.1-erikbuild.1.zip](https://github.com/erikbuild/CounterboreBridging/releases/download/0.1-erikbuild.1/CounterboreBridging-0.1-erikbuild.1.zip) 并解压。
+1. [下载 CounterboreBridging-0.1-erikbuild.2.zip](https://github.com/erikbuild/CounterboreBridging/releases/download/0.1-erikbuild.2/CounterboreBridging-0.1-erikbuild.2.zip) 并解压。
 
 2. 将其中的 `erikbuild-CounterboreBridging` 文件夹整个复制到 Fusion 的插件目录：Windows 为 `%appdata%\Autodesk\Autodesk Fusion 360\API\AddIns`，Mac 为 `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns`。如果你是克隆本仓库，请确保文件夹名称为 `erikbuild-CounterboreBridging`。此版本仅在 macOS 上测试过。
 

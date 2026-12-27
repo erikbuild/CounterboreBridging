@@ -10,7 +10,7 @@ It was made by [Finn Weithoff](https://github.com/Finn2708/CounterboreBridging) 
 
 ## Installation
 
-1. [Download CounterboreBridging-0.1-erikbuild.1.zip](https://github.com/erikbuild/CounterboreBridging/releases/download/0.1-erikbuild.1/CounterboreBridging-0.1-erikbuild.1.zip) and unzip it.
+1. [Download CounterboreBridging-0.1-erikbuild.2.zip](https://github.com/erikbuild/CounterboreBridging/releases/download/0.1-erikbuild.2/CounterboreBridging-0.1-erikbuild.2.zip) and unzip it.
 2. Copy the `erikbuild-CounterboreBridging` folder from it into Fusion's add-ins folder. Copy the folder itself, not just the files in it.
 
    | OS | Add-ins folder |
