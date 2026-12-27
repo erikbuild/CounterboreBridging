@@ -1,0 +1,6 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "script",
+    "scriptType": "python",
+    "description": "Checks which toolbar panel Counterbore Bridging puts its button in."
+}

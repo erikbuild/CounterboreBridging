@@ -124,6 +124,12 @@ def _load_config():
         return {}
 
 
+def _design_panel(panel_id):
+    """The design workspace's panel with this id, or None. Other workspaces have panels with the same ids."""
+    workspace = ui.workspaces.itemById(WORKSPACE_ID)
+    return workspace.toolbarPanels.itemById(panel_id) if workspace else None
+
+
 def _get_or_create_custom_panel(panel_id, panel_name):
     try:
         workspace = ui.workspaces.itemById(WORKSPACE_ID)
@@ -159,22 +165,23 @@ def start():
     # Determine which panel to place the command in
     cfg = _load_config()
     panel = None
+    beside_id = ""
 
     if cfg.get('use_custom_panel'):
-        panel_id = cfg.get('panel_id', 'ErikBuildPlugins_Panel')
-        panel_name = cfg.get('panel_name', 'ERIKBUILD PLUGINS')
+        panel_id = cfg.get('panel_id', 'CustomPlugins_Panel')
+        panel_name = cfg.get('panel_name', 'ERIKBUILD')
         _custom_panel_id = panel_id
         panel = _get_or_create_custom_panel(panel_id, panel_name)
 
     if not panel:
-        workspace = ui.workspaces.itemById(WORKSPACE_ID)
-        panel = workspace.toolbarPanels.itemById(PANEL_ID)
+        panel = _design_panel(PANEL_ID)
+        beside_id = COMMAND_BESIDE_ID
 
     if panel:
         _active_panel_id = panel.id
         existing = panel.controls.itemById(CMD_ID)
         if not existing:
-            control = panel.controls.addCommand(cmd_def)
+            control = panel.controls.addCommand(cmd_def, beside_id, False)
             control.isPromoted = IS_PROMOTED
 
 
@@ -183,7 +190,7 @@ def stop():
     global _active_panel_id, _custom_panel_id
 
     if _active_panel_id:
-        panel = ui.allToolbarPanels.itemById(_active_panel_id)
+        panel = _design_panel(_active_panel_id)
         if panel:
             ctrl = panel.controls.itemById(CMD_ID)
             if ctrl:
