@@ -8,8 +8,11 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import traceback
+from xml.etree import ElementTree
 
+import adsk
 import adsk.core
 
 TAG = 'CounterboreBridgingButtonTest'
@@ -68,16 +71,32 @@ def controls_on_solid_tab(app):
     return {panel.id: [control.id for control in panel.controls] for panel in solid_tab_panels(app)}
 
 
+def panels_remembering_pin(app):
+    """The panels on the Solid tab in which Fusion remembers the button as pinned. It shows the button in all of them
+    from its next start on. The API reports only the panels that hold it."""
+    end = time.monotonic() + 1  # Fusion takes note of a pin within a fifth of a second of processing events.
+    while time.monotonic() < end:
+        adsk.doEvents()
+    text = app.executeTextCommand('Options.Get ToolbarCustomizationXMLString')
+    toolbars = ElementTree.fromstring(text[text.index('<ToolbarCustomization>'):])
+    pins = {panel.get('Id'): panel.get('Value').split(';')
+            for panel in toolbars.iterfind('Toolbar[@Id="FusionAssetType"]/Panel')}
+    return [panel.id for panel in solid_tab_panels(app) if BUTTON_ID in pins.get(panel.id, [])]
+
+
 def check_where_the_button_goes(app, folder, expected, case):
     """Checks the panel and that stopping cleans up. Returns the ids of the controls in the panel with the button."""
     before = controls_on_solid_tab(app)
     entry = load_command(folder)
     entry.start()
     pinned = [panel.id for panel in solid_tab_panels(app) if panel.promotedControls.itemById(BUTTON_ID)]
+    remembered = panels_remembering_pin(app)
     controls = controls_on_solid_tab(app).get(expected, [])
     entry.stop()
     check(pinned == [expected], '{}, the button is pinned on the Solid tab in {} (expected {})'.format(
         case, pinned, expected))
+    check(remembered == [expected], '{}, Fusion remembers the pin in {} (expected {})'.format(
+        case, remembered, expected))
     check(controls_on_solid_tab(app) == before, '{}, stopping the add-in leaves the Solid tab as it was'.format(case))
     return controls
 
@@ -92,8 +111,8 @@ def run(context):
             after_move = controls[controls.index('FusionMoveCommand') + 1:]
             check(after_move[:1] == [BUTTON_ID], 'as shipped, the button comes right after Move/Copy (found {})'.format(
                 after_move[:1]))
-            check_where_the_button_goes(app, own, OWN_PANEL, 'with use_custom_panel on')
             check_where_the_button_goes(app, broken, 'SolidModifyPanel', 'with a mistake in config.json')
+            check_where_the_button_goes(app, own, OWN_PANEL, 'with use_custom_panel on')
     except Exception:
         check(False, 'test run raised:\n{}'.format(traceback.format_exc()))
     report(app)
